@@ -83,9 +83,19 @@ model = load_model()
 scores, sample, ref = load_data()
 val_prep, test_prep, cands = prepare()
 
-st.title("Paisa Guard")
-st.caption("Fraud checks for mobile-money transfers. A research demo built on "
-           "simulated PaySim data, not for real banking decisions.")
+st.markdown("""
+<style>
+.hero {background:#C2603E; color:#FBF5EA; padding:22px 24px;
+       border-radius:6px; margin-bottom:14px;}
+.hero h1 {margin:0; font-size:2rem; color:#FBF5EA;}
+.hero p {margin:6px 0 0 0; font-size:0.9rem; color:#FBF5EA;}
+</style>
+<div class="hero">
+<h1>Paisa Guard</h1>
+<p>Fraud checks for mobile-money transfers. A research demo on simulated
+PaySim data, not for real banking decisions.</p>
+</div>
+""", unsafe_allow_html=True)
 
 with st.expander("Adjust the cost of mistakes"):
     miss_cost = st.slider(
