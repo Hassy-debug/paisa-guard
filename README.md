@@ -43,6 +43,7 @@ pip install -r requirements.txt kagglehub
 python download_data.py
 streamlit run app.py
 ```
+To run the tests: `pip install pytest` then `pytest`
 
 Training and evaluation are in `01_exploration.ipynb` (run on Google Colab). The model and small data files the app needs are in `artifacts/`. The raw dataset is not committed.
 
