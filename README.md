@@ -12,7 +12,7 @@ Only about 0.3% of mobile-money transfers are fraud, and blocking a genuine cust
 
 - **Data:** PaySim (Kaggle), filtered to TRANSFER and CASH_OUT, the only types containing fraud (2,770,409 rows, 0.30% fraud).
 - **Split by time, not at random:** oldest 70% of the `step` (hour) column for training, next 15% for validation, newest 15% for testing. A random split would let the model learn from the future.
-- **Leakage:** the sender balance columns give the label away. In 97.8% of fraud cases the amount equals the sender's entire balance, against 0% of normal transactions. The model uses only amount, transaction type and hour of day.
+- **Leakage:** the columns `oldbalanceOrg` (sender's balance before) and `newbalanceOrig` (sender's balance after) give the label away. In 97.8% of fraud cases the amount equals the sender's entire balance, against 0% of normal transactions, because the simulator empties the account in fraud. They would not be reliable at the moment of a real decision, so the model uses only amount, transaction type and hour of day.
 - **Models:** two baselines (an amount rule, and logistic regression) against LightGBM.
 - **Decision rule:** the threshold is chosen on validation data to minimise expected cost, then applied to the test period.
 - **Drift panel:** PSI of recent data against the training data, with a retraining trigger at 0.25.
